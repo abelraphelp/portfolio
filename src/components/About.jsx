@@ -31,6 +31,24 @@ const SKILLS = [
   },
 ];
 
+const EXPERIENCE = [
+  {
+    role: 'Senior System Associate',
+    focus: 'Virtualization & Infrastructure Engineering',
+    org: 'Infosys Ltd · Client: Mercedes-Benz (Automotive OEM) · Trivandrum, India',
+    period: 'Jan 2022 – Sep 2024',
+    bullets: [
+      'Managed enterprise virtualization infrastructure — VMware (ESXi, vSphere), Microsoft Hyper-V and KVM — and designed HA/DR solutions to minimize downtime and ensure business continuity for a large-scale Mercedes-Benz production environment.',
+      'Ran daily virtualization operations — incident, change and service request workflows — through ServiceNow ITSM, resolving cases within strict SLA thresholds across international, cross-regional teams.',
+      'Cut repeat production failures by conducting structured root-cause analysis on critical infrastructure incidents and turning findings into technical reports that drove permanent fixes over reactive patches.',
+      'Coordinated with SAP functional teams and stakeholders across time zones to resolve complex technical incidents under pressure in a fast-paced automotive OEM environment.',
+      'Administered Windows Server environments end-to-end: deployment, user/access management, and automation of routine tasks via scripting.',
+      'Delivered advanced L1/L2 technical support and validated ServiceNow data quality, keeping infrastructure incident, change and service records consistent and audit-ready for enterprise reporting.',
+    ],
+    stack: ['VMware ESXi/vSphere', 'Hyper-V', 'KVM', 'PowerCLI', 'ServiceNow ITSM', 'SAP (basic)', 'Windows Server'],
+  },
+];
+
 export default function About() {
   return (
     <section id="about" className="border-t border-white/5 bg-ink py-24 md:py-32">
@@ -58,11 +76,12 @@ export default function About() {
                 honest, rigorous evaluation rather than headline metrics.
               </p>
               <p>
-                Before returning to academia I spent nearly three years as a Senior System Associate
-                at Infosys supporting Mercedes-Benz — running ITSM incident, change and service
-                workflows in a large-scale production environment, coordinating with SAP teams under
-                strict SLAs. That operations background shapes how I build: structured, documented,
-                and focused on what actually ships.
+                Before returning to academia I spent nearly three years as a virtualization and
+                infrastructure engineer at Infosys supporting Mercedes-Benz — managing VMware,
+                Hyper-V and KVM environments and running their daily operations through ServiceNow
+                ITSM, under strict SLAs and in coordination with SAP teams. That infrastructure
+                background shapes how I build: structured, documented, and focused on what actually
+                ships.
               </p>
               <p>
                 Today I'm Scrum Master and ML engineer on a live forecasting project with Bosch
@@ -92,6 +111,51 @@ export default function About() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Experience */}
+        <div className="mt-20">
+          <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-white/50">
+            Experience
+          </h3>
+          <div className="mt-7 space-y-6">
+            {EXPERIENCE.map(({ role, focus, org, period, bullets, stack }) => (
+              <div key={role} className="rounded-2xl border border-white/10 bg-white/[0.02] p-7 md:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <div>
+                    <h4 className="text-[18px] font-bold text-white">{role}</h4>
+                    <p className="mt-1 text-[12px] font-semibold uppercase tracking-wide text-accent">
+                      {focus}
+                    </p>
+                    <p className="mt-1 text-[13px] text-white/50">{org}</p>
+                  </div>
+                  <span className="text-[12px] font-semibold uppercase tracking-wide text-accent">
+                    {period}
+                  </span>
+                </div>
+
+                <ul className="mt-5 space-y-3">
+                  {bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 text-[13.5px] leading-relaxed text-white/65">
+                      <span className="mt-2 h-1 w-1 flex-none rounded-full bg-accent" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {stack.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[12px] text-white/60"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 

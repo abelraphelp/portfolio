@@ -89,14 +89,14 @@ function GridLines() {
 function GlassCard() {
   return (
     <div className="liquid-glass flex h-[200px] w-[200px] -translate-y-[50px] flex-col justify-between p-5">
-      <span className="font-jakarta text-[14px] tracking-wide text-white/70">[ 2026 ]</span>
+      <span className="font-jakarta text-[14px] tracking-wide text-white/70">[ 2025 – Ongoing ]</span>
       <div>
         <h3 className="text-[18px] leading-snug text-white">
           Master of{' '}
           <span className="font-serif text-[22px] italic">Industrial</span> AI
         </h3>
         <p className="mt-1.5 text-[11px] leading-relaxed text-white/50">
-          Hochschule Albstadt-Sigmaringen · GPA 1.6
+          Hochschule Albstadt-Sigmaringen
         </p>
       </div>
     </div>
